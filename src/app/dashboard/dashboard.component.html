@@ -6,43 +6,55 @@
     <mat-card-content>
       <mat-icon class="icono">calendar_month</mat-icon>
       <div>
-        <p class="numero">{{ totalReservasActivas === null ? '—' : totalReservasActivas }}</p>
+        <p class="numero">{{ errorReservas ? 'No disponible' : totalReservasActivas === null ? '…' : totalReservasActivas }}</p>
         <p class="etiqueta">Reservaciones vigentes</p>
       </div>
     </mat-card-content>
-    <mat-card-actions><a mat-button routerLink="/reservaciones">Ver reservaciones</a></mat-card-actions>
+    <mat-card-actions>
+      <button mat-button *ngIf="errorReservas" (click)="cargarReservas()">Reintentar</button>
+      <a mat-button routerLink="/reservaciones">Ver reservaciones</a>
+    </mat-card-actions>
   </mat-card>
 
   <mat-card class="card-metrica">
     <mat-card-content>
       <mat-icon class="icono">bed</mat-icon>
       <div>
-        <p class="numero">{{ totalHabitacionesDisponibles === null ? '—' : totalHabitacionesDisponibles }}</p>
+        <p class="numero">{{ errorHabitaciones ? 'No disponible' : totalHabitacionesDisponibles === null ? '…' : totalHabitacionesDisponibles }}</p>
         <p class="etiqueta">Habitaciones disponibles</p>
       </div>
     </mat-card-content>
-    <mat-card-actions><a mat-button routerLink="/habitaciones">Ver habitaciones</a></mat-card-actions>
+    <mat-card-actions>
+      <button mat-button *ngIf="errorHabitaciones" (click)="cargarHabitaciones()">Reintentar</button>
+      <a mat-button routerLink="/habitaciones">Ver habitaciones</a>
+    </mat-card-actions>
   </mat-card>
 
   <mat-card class="card-metrica">
     <mat-card-content>
       <mat-icon class="icono">people</mat-icon>
       <div>
-        <p class="numero">{{ totalHuespedesActivos === null ? '—' : totalHuespedesActivos }}</p>
+        <p class="numero">{{ errorHuespedes ? 'No disponible' : totalHuespedesActivos === null ? '…' : totalHuespedesActivos }}</p>
         <p class="etiqueta">Huéspedes activos</p>
       </div>
     </mat-card-content>
-    <mat-card-actions><a mat-button routerLink="/huespedes">Ver huéspedes</a></mat-card-actions>
+    <mat-card-actions>
+      <button mat-button *ngIf="errorHuespedes" (click)="cargarHuespedes()">Reintentar</button>
+      <a mat-button routerLink="/huespedes">Ver huéspedes</a>
+    </mat-card-actions>
   </mat-card>
 
   <mat-card class="card-metrica" *ngIf="isAdmin">
     <mat-card-content>
       <mat-icon class="icono" color="primary">manage_accounts</mat-icon>
       <div>
-        <p class="numero">{{ totalUsuarios === null ? '—' : totalUsuarios }}</p>
+        <p class="numero">{{ errorUsuarios ? 'No disponible' : totalUsuarios === null ? '…' : totalUsuarios }}</p>
         <p class="etiqueta">Usuarios registrados</p>
       </div>
     </mat-card-content>
-    <mat-card-actions><a mat-button color="primary" routerLink="/usuarios">Ver usuarios</a></mat-card-actions>
+    <mat-card-actions>
+      <button mat-button *ngIf="errorUsuarios" (click)="listarUsuarios()">Reintentar</button>
+      <a mat-button color="primary" routerLink="/usuarios">Ver usuarios</a>
+    </mat-card-actions>
   </mat-card>
 </div>

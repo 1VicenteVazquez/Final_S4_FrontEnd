@@ -4,6 +4,8 @@ import { AuthService } from '../../core/services/auth.service';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ThemeService } from '../../core/services/theme.service';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ErrorHandlerService } from '../../core/services/error-handler.service';
 
 @Component({
   selector: 'app-login',
@@ -22,6 +24,7 @@ export class LoginComponent {
     private authService: AuthService,
     private router: Router,
     private snackBar: MatSnackBar,
+    private errorHandler: ErrorHandlerService,
     public themeService: ThemeService
   ) {
     this.form = this.fb.group({
@@ -43,10 +46,13 @@ export class LoginComponent {
         this.snackBar.open('Sesión iniciada', 'Cerrar', { duration: 2500 });
         this.router.navigate(['/dashboard']);
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse) => {
         this.cargando = false;
-        const msg = err.status === 401 ? 'Credenciales inválidas' : 'Error al conectar con el servidor';
-        this.snackBar.open(msg, 'Cerrar', { duration: 3000 });
+        if (err.status === 401) {
+          this.snackBar.open('Credenciales inválidas', 'Cerrar', { duration: 3000 });
+        } else {
+          this.errorHandler.manejarError(err);
+        }
       }
     });
   }

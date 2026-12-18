@@ -40,7 +40,6 @@ export class UsuarioListComponent implements OnInit {
         this.cargando = false;
       },
       error: () => {
-        this.mostrarMensaje('Error al cargar la lista de usuarios');
         this.cargando = false;
       }
     });
@@ -65,7 +64,7 @@ export class UsuarioListComponent implements OnInit {
         this.mostrarMensaje('Usuario eliminado correctamente');
         this.buscar();
       },
-      error: () => this.mostrarMensaje('Error al eliminar el usuario')
+      error: () => undefined
     });
   }
 

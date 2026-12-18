@@ -107,8 +107,11 @@ export class ReservaFormComponent {
       error: (error: HttpErrorResponse) => {
         if (error.status === 400) {
           this.errorHandlerService.manejarErroresFormulario(error, this.form);
+        } else if (error.status === 401) {
+          this.dialogRef.close(false);
+        } else if (error.status !== 403) {
+          this.errorHandlerService.manejarError(error);
         }
-        if (error.status === 401) this.dialogRef.close(false);
       }
     });
   }
