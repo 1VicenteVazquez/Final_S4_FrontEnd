@@ -1,0 +1,97 @@
+<mat-toolbar color="primary">
+  <span>Reservaciones</span>
+  <span class="spacer"></span>
+  <button mat-raised-button color="accent" [disabled]="procesando || cargando" (click)="nueva()">
+    <mat-icon>add</mat-icon> Nueva reserva
+  </button>
+</mat-toolbar>
+
+<div class="loading" *ngIf="cargando">
+  <mat-spinner diameter="40" aria-label="Cargando reservaciones"></mat-spinner>
+</div>
+
+<div class="sin-datos" *ngIf="errorCarga">
+  <span>No se pudo cargar el listado de reservaciones.</span>
+  <button mat-button color="primary" (click)="buscar()">Reintentar</button>
+</div>
+
+<ng-container *ngIf="!cargando && !errorCarga">
+  <div class="tabla mat-elevation-z2" *ngIf="reservas.length">
+    <table mat-table [dataSource]="reservas" aria-label="Reservaciones" [attr.aria-busy]="procesando">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>Reserva</th>
+        <td mat-cell *matCellDef="let r">#{{ r.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="huesped">
+        <th mat-header-cell *matHeaderCellDef>Huésped</th>
+        <td mat-cell *matCellDef="let r">{{ r.huesped.nombre }} {{ r.huesped.apellidoPaterno }} {{ r.huesped.apellidoMaterno }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="habitacion">
+        <th mat-header-cell *matHeaderCellDef>Habitación</th>
+        <td mat-cell *matCellDef="let r">{{ r.habitacion.numero }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="entrada">
+        <th mat-header-cell *matHeaderCellDef>Entrada</th>
+        <td mat-cell *matCellDef="let r">{{ r.fechaEntrada | date:'dd/MM/yyyy' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="salida">
+        <th mat-header-cell *matHeaderCellDef>Salida</th>
+        <td mat-cell *matCellDef="let r">{{ r.fechaSalida | date:'dd/MM/yyyy' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="total">
+        <th mat-header-cell *matHeaderCellDef>Total</th>
+        <td mat-cell *matCellDef="let r">{{ r.precioTotal | number:'1.2-2' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef>Estado</th>
+        <td mat-cell *matCellDef="let r"><mat-chip-set><mat-chip>{{ etiquetaEstado(r) }}</mat-chip></mat-chip-set></td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let r">
+          <button mat-icon-button
+                  color="primary" matTooltip="Ver detalle" [disabled]="procesando"
+                  [attr.aria-label]="'Ver detalle #' + r.id" (click)="consultar(r.id)">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button *ngIf="esVigente(r)"
+                  color="primary" matTooltip="Editar fechas" [disabled]="procesando"
+                  [attr.aria-label]="'Editar fechas #' + r.id" (click)="consultar(r.id, true)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button *ngIf="r.estado === 'CONFIRMADA'"
+                  color="primary" matTooltip="Check-in" [disabled]="procesando"
+                  [attr.aria-label]="'Check-in #' + r.id" (click)="cambiarEstado(r, 'EN_CURSO')">
+            <mat-icon>login</mat-icon>
+          </button>
+          <button mat-icon-button *ngIf="r.estado === 'EN_CURSO'"
+                  color="primary" matTooltip="Check-out" [disabled]="procesando"
+                  [attr.aria-label]="'Check-out #' + r.id" (click)="cambiarEstado(r, 'FINALIZADA')">
+            <mat-icon>logout</mat-icon>
+          </button>
+          <button mat-icon-button *ngIf="r.estado === 'CONFIRMADA'"
+                  color="warn" matTooltip="Cancelar reserva" [disabled]="procesando"
+                  [attr.aria-label]="'Cancelar reserva #' + r.id" (click)="cambiarEstado(r, 'CANCELADA')">
+            <mat-icon>cancel</mat-icon>
+          </button>
+          <button mat-icon-button *ngIf="esAdmin && (r.estado === 'FINALIZADA' || r.estado === 'CANCELADA')"
+                  color="warn" matTooltip="Eliminar" [disabled]="procesando"
+                  [attr.aria-label]="'Eliminar #' + r.id" (click)="eliminar(r)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+    </table>
+  </div>
+  <p class="sin-datos" *ngIf="!reservas.length">No se encontraron reservaciones.</p>
+</ng-container>

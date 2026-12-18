@@ -1,0 +1,90 @@
+<h2 mat-dialog-title>{{ data ? 'Editar' : 'Nuevo' }} huésped</h2>
+
+<form [formGroup]="form" (ngSubmit)="guardar()">
+  <mat-dialog-content>
+    <div class="campos">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Nombre</mat-label>
+        <input matInput formControlName="nombre">
+        <mat-error>
+          {{ form.controls.nombre.getError('backend') ||
+            (form.controls.nombre.hasError('required') ? 'Campo obligatorio' : 'Entre 2 y 50 caracteres') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Apellido paterno</mat-label>
+        <input matInput formControlName="apellidoPaterno">
+        <mat-error>
+          {{ form.controls.apellidoPaterno.getError('backend') ||
+            (form.controls.apellidoPaterno.hasError('required') ? 'Campo obligatorio' : 'Entre 2 y 50 caracteres') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Apellido materno</mat-label>
+        <input matInput formControlName="apellidoMaterno">
+        <mat-error>
+          {{ form.controls.apellidoMaterno.getError('backend') ||
+            (form.controls.apellidoMaterno.hasError('required') ? 'Campo obligatorio' : 'Entre 2 y 50 caracteres') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Nacionalidad</mat-label>
+        <input matInput formControlName="nacionalidad">
+        <mat-error>
+          {{ form.controls.nacionalidad.getError('backend') ||
+            (form.controls.nacionalidad.hasError('required') ? 'Campo obligatorio' : 'Máximo 100 caracteres') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Correo electrónico</mat-label>
+        <input matInput type="email" formControlName="email">
+        <mat-error>
+          {{ form.controls.email.getError('backend') ||
+            (form.controls.email.hasError('required') ? 'Campo obligatorio' : 'Ingresa un correo válido de hasta 254 caracteres') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Teléfono</mat-label>
+        <input matInput type="tel" inputmode="numeric" formControlName="telefono">
+        <mat-error>
+          {{ form.controls.telefono.getError('backend') ||
+            (form.controls.telefono.hasError('required') ? 'Campo obligatorio' : 'Ingresa exactamente 10 dígitos') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Tipo de documento</mat-label>
+        <mat-select formControlName="tipoDocumento">
+          <mat-option *ngFor="let tipo of tiposDocumento" [value]="tipo.id">
+            {{ tipo.label }}
+          </mat-option>
+        </mat-select>
+        <mat-error>
+          {{ form.controls.tipoDocumento.getError('backend') ||
+            (form.controls.tipoDocumento.hasError('required') ? 'Campo obligatorio' : 'Selecciona un documento') }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Número de documento</mat-label>
+        <input matInput formControlName="numeroDocumento">
+        <mat-error>
+          {{ form.controls.numeroDocumento.getError('backend') ||
+            (form.controls.numeroDocumento.hasError('required') ? 'Campo obligatorio' : 'Entre 8 y 20 caracteres') }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close [disabled]="guardando">Cancelar</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="guardando">
+      {{ guardando ? 'Guardando...' : 'Guardar' }}
+    </button>
+  </mat-dialog-actions>
+</form>

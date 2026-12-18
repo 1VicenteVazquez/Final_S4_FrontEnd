@@ -1,0 +1,15 @@
+section { margin: 20px 4px; }
+h2 { font-size: 1.1rem; font-weight: 500; }
+.tabla { overflow-x: auto; }
+table { width: 100%; }
+.mat-column-huesped { min-width: 150px; }
+.mat-column-entrada, .mat-column-salida, .mat-column-estado { white-space: nowrap; }
+
+.loading, .sin-datos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 24px;
+}
