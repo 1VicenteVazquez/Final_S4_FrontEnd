@@ -9,31 +9,38 @@
         El nombre de usuario es requerido
       </mat-error>
       <mat-error *ngIf="form.get('username')?.hasError('minlength') || form.get('username')?.hasError('maxlength')">
-        El usuario debe tener entre 4 y 20 caracteres
+        El usuario debe tener entre 5 y 20 caracteres
       </mat-error>
+      <mat-error *ngIf="form.get('username')?.hasError('pattern')">Usa solo letras, números, punto, guion o guion bajo</mat-error>
+      <mat-error *ngIf="form.get('username')?.hasError('backend')">{{ form.get('username')?.getError('backend') }}</mat-error>
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width" *ngIf="!esEdicion">
-      <mat-label>Contraseña</mat-label>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ esEdicion ? 'Nueva contraseña (opcional)' : 'Contraseña' }}</mat-label>
       <input matInput type="password" formControlName="password">
       <mat-error *ngIf="form.get('password')?.hasError('required')">
         La contraseña es requerida
       </mat-error>
+      <mat-hint *ngIf="esEdicion">Déjala vacía para conservar la actual.</mat-hint>
       <mat-error *ngIf="form.get('password')?.hasError('minlength')">
         La contraseña debe tener mínimo 8 caracteres
       </mat-error>
+      <mat-error *ngIf="form.get('password')?.hasError('maxlength')">La contraseña admite hasta 64 caracteres</mat-error>
+      <mat-error *ngIf="form.get('password')?.hasError('pattern')">Debe incluir al menos una letra y un número</mat-error>
+      <mat-error *ngIf="form.get('password')?.hasError('backend')">{{ form.get('password')?.getError('backend') }}</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Roles</mat-label>
-      <mat-select formControlName="roles" multiple>
+      <mat-select formControlName="roles">
         <mat-option *ngFor="let rol of rolesCatalogo" [value]="rol.id">
           {{ rol.label }}
         </mat-option>
       </mat-select>
       <mat-error *ngIf="form.get('roles')?.hasError('required')">
-        Debe seleccionar al menos un rol
+        Debe seleccionar un rol
       </mat-error>
+      <mat-error *ngIf="form.get('roles')?.hasError('backend')">{{ form.get('roles')?.getError('backend') }}</mat-error>
     </mat-form-field>
   </mat-dialog-content>
 

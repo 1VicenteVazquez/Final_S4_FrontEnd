@@ -17,13 +17,17 @@ export class AuthService {
   login(credentials: AuthRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(this.loginUrl, credentials).pipe(
       tap(res => {
-        if (res?.token) sessionStorage.setItem(this.tokenKey, res.token);
+        if (res?.token) {
+          localStorage.removeItem(this.tokenKey);
+          sessionStorage.setItem(this.tokenKey, res.token);
+        }
       })
     );
   }
 
   logout(): void {
     sessionStorage.removeItem(this.tokenKey);
+    localStorage.removeItem(this.tokenKey);
     this.router.navigate(['/auth/login']);
   }
 

@@ -16,6 +16,10 @@ export class DashboardComponent implements OnInit {
   totalHabitacionesDisponibles: number | null = null;
   totalHuespedesActivos: number | null = null;
   totalUsuarios: number | null = null;
+  errorReservas = false;
+  errorHabitaciones = false;
+  errorHuespedes = false;
+  errorUsuarios = false;
   isAdmin = false;
 
   constructor(
@@ -33,26 +37,50 @@ export class DashboardComponent implements OnInit {
   }
 
   private cargarResumen(): void {
+    this.cargarReservas();
+    this.cargarHabitaciones();
+    this.cargarHuespedes();
+  }
+
+  cargarReservas(): void {
+    this.errorReservas = false;
+    this.totalReservasActivas = null;
     this.reservaService.listar().subscribe({
       next: reservas => this.totalReservasActivas = reservas.filter(r =>
         r.estado === 'CONFIRMADA' || r.estado === 'EN_CURSO'
-      ).length
-    });
-    this.habitacionService.listar().subscribe({
-      next: habitaciones => this.totalHabitacionesDisponibles = habitaciones.filter(h =>
-        h.estadoRegistro === 'ACTIVO' && h.estado === 'DISPONIBLE'
-      ).length
-    });
-    this.huespedService.listar().subscribe({
-      next: huespedes => this.totalHuespedesActivos = huespedes.filter(h =>
-        h.estadoRegistro === 'ACTIVO'
-      ).length
+      ).length,
+      error: () => this.errorReservas = true
     });
   }
 
-  private listarUsuarios(): void {
+  cargarHabitaciones(): void {
+    this.errorHabitaciones = false;
+    this.totalHabitacionesDisponibles = null;
+    this.habitacionService.listar().subscribe({
+      next: habitaciones => this.totalHabitacionesDisponibles = habitaciones.filter(h =>
+        h.estadoRegistro === 'ACTIVO' && h.estado === 'DISPONIBLE'
+      ).length,
+      error: () => this.errorHabitaciones = true
+    });
+  }
+
+  cargarHuespedes(): void {
+    this.errorHuespedes = false;
+    this.totalHuespedesActivos = null;
+    this.huespedService.listar().subscribe({
+      next: huespedes => this.totalHuespedesActivos = huespedes.filter(h =>
+        h.estadoRegistro === 'ACTIVO'
+      ).length,
+      error: () => this.errorHuespedes = true
+    });
+  }
+
+  listarUsuarios(): void {
+    this.errorUsuarios = false;
+    this.totalUsuarios = null;
     this.usuarioService.listar().subscribe({
-      next: usuarios => this.totalUsuarios = usuarios.length
+      next: usuarios => this.totalUsuarios = usuarios.length,
+      error: () => this.errorUsuarios = true
     });
   }
 }

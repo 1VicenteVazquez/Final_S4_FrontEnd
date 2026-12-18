@@ -1,8 +1,9 @@
 ﻿import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { UsuarioRequest, UsuarioResponse } from '../core/models/usuario.model';
 import { Observable } from 'rxjs';
+import { MANEJAR_VALIDACION_FORMULARIO } from '../core/services/error-handler.service';
 
 @Injectable({ providedIn: 'root' })
 export class UsuarioService {
@@ -16,11 +17,15 @@ export class UsuarioService {
   }
 
   registrar(request: UsuarioRequest): Observable<UsuarioResponse> {
-    return this.http.post<UsuarioResponse>(this.baseUrl, request);
+    return this.http.post<UsuarioResponse>(this.baseUrl, request, {
+      context: new HttpContext().set(MANEJAR_VALIDACION_FORMULARIO, true)
+    });
   }
 
   actualizar(id: number, request: UsuarioRequest): Observable<UsuarioResponse> {
-    return this.http.put<UsuarioResponse>(`${this.baseUrl}/${id}`, request);
+    return this.http.put<UsuarioResponse>(`${this.baseUrl}/${id}`, request, {
+      context: new HttpContext().set(MANEJAR_VALIDACION_FORMULARIO, true)
+    });
   }
 
   eliminar(id: number): Observable<void> {
