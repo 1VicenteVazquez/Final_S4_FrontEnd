@@ -1,0 +1,22 @@
+.spacer { flex: 1 1 auto; }
+.tabla { overflow-x: auto; }
+table { width: 100%; }
+.mat-column-acciones { white-space: nowrap; }
+
+.loading, .sin-datos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 24px;
+}
+
+@media (max-width: 440px) {
+  mat-toolbar {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 12px;
+  }
+}

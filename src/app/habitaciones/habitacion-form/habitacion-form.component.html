@@ -1,0 +1,45 @@
+<h2 mat-dialog-title>
+  {{ data.soloLectura ? 'Detalle de habitación' : data.habitacion ? 'Editar habitación' : 'Nueva habitación' }}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="guardar()">
+  <mat-dialog-content>
+    <p *ngIf="data.habitacion as habitacion">Estado actual: {{ habitacion.estado | titlecase }}</p>
+    <div class="campos">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Número de habitación</mat-label>
+        <input matInput type="number" min="1" step="1" formControlName="numero">
+        <mat-error>{{ form.controls.numero.getError('backend') || 'Ingresa un entero entre 1 y 2147483647' }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Tipo de habitación</mat-label>
+        <mat-select formControlName="tipo">
+          <mat-option *ngFor="let tipo of tipos" [value]="tipo">{{ tipo | titlecase }}</mat-option>
+        </mat-select>
+        <mat-error>{{ form.controls.tipo.getError('backend') || 'Selecciona un tipo de habitación' }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Precio por noche</mat-label>
+        <input matInput type="number" min="0.01" step="0.01" formControlName="precio">
+        <mat-error>{{ form.controls.precio.getError('backend') || 'Ingresa un precio positivo con hasta 10 enteros y 2 decimales' }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Capacidad máxima</mat-label>
+        <input matInput type="number" min="1" step="1" formControlName="capacidad">
+        <mat-error>{{ form.controls.capacidad.getError('backend') || 'Ingresa un entero entre 1 y 2147483647' }}</mat-error>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close [disabled]="guardando">
+      {{ data.soloLectura ? 'Cerrar' : 'Cancelar' }}
+    </button>
+    <button *ngIf="!data.soloLectura" mat-raised-button color="primary" type="submit" [disabled]="guardando">
+      {{ guardando ? 'Guardando...' : 'Guardar' }}
+    </button>
+  </mat-dialog-actions>
+</form>

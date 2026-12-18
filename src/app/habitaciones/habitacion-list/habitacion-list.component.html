@@ -1,0 +1,87 @@
+<mat-toolbar color="primary">
+  <span>Habitaciones</span>
+  <span class="spacer"></span>
+  <button *ngIf="esAdmin" mat-raised-button color="accent" [disabled]="procesando"
+          (click)="abrirFormulario()">
+    <mat-icon>add</mat-icon> Nueva habitación
+  </button>
+</mat-toolbar>
+
+<div class="loading" *ngIf="cargando">
+  <mat-spinner diameter="40" aria-label="Cargando habitaciones"></mat-spinner>
+</div>
+
+<div class="sin-datos" *ngIf="errorCarga">
+  <span>No se pudo cargar el listado de habitaciones.</span>
+  <button mat-button color="primary" (click)="buscar()">Reintentar</button>
+</div>
+
+<ng-container *ngIf="!cargando && !errorCarga">
+  <div class="tabla mat-elevation-z2" *ngIf="habitaciones.length">
+    <table mat-table [dataSource]="habitaciones" aria-label="Habitaciones" [attr.aria-busy]="procesando">
+      <ng-container matColumnDef="numero">
+        <th mat-header-cell *matHeaderCellDef>Número</th>
+        <td mat-cell *matCellDef="let h">{{ h.numero }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="tipo">
+        <th mat-header-cell *matHeaderCellDef>Tipo</th>
+        <td mat-cell *matCellDef="let h">{{ h.tipo | titlecase }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="precio">
+        <th mat-header-cell *matHeaderCellDef>Precio por noche</th>
+        <td mat-cell *matCellDef="let h">{{ h.precio | number:'1.2-2' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="capacidad">
+        <th mat-header-cell *matHeaderCellDef>Capacidad</th>
+        <td mat-cell *matCellDef="let h">{{ h.capacidad }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef>Estado</th>
+        <td mat-cell *matCellDef="let h">
+          <mat-chip-set><mat-chip>{{ h.estado | titlecase }}</mat-chip></mat-chip-set>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let h">
+          <button mat-icon-button matTooltip="Ver detalle" [disabled]="procesando"
+                  [attr.aria-label]="'Ver habitación ' + h.numero" (click)="abrirFormulario(h.id, true)">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <ng-container *ngIf="esAdmin">
+            <button mat-icon-button color="primary" matTooltip="Editar" [disabled]="procesando"
+                    [attr.aria-label]="'Editar habitación ' + h.numero" (click)="abrirFormulario(h.id)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button [matMenuTriggerFor]="menuEstado" matTooltip="Cambiar estado"
+                    [attr.aria-label]="'Cambiar estado de habitación ' + h.numero"
+                    [disabled]="procesando || h.estado === 'OCUPADA'">
+              <mat-icon>swap_horiz</mat-icon>
+            </button>
+            <mat-menu #menuEstado="matMenu">
+              <ng-container *ngFor="let destino of estadosManuales">
+                <button mat-menu-item *ngIf="destino !== h.estado" (click)="cambiarEstado(h, destino)">
+                  {{ destino | titlecase }}
+                </button>
+              </ng-container>
+            </mat-menu>
+            <button mat-icon-button color="warn" matTooltip="Eliminar"
+                    [attr.aria-label]="'Eliminar habitación ' + h.numero"
+                    [disabled]="procesando || h.estado === 'OCUPADA'" (click)="eliminar(h)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+    </table>
+  </div>
+  <p class="sin-datos" *ngIf="!habitaciones.length">No se encontraron habitaciones registradas.</p>
+</ng-container>

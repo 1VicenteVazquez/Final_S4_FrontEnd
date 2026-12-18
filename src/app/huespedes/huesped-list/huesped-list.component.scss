@@ -1,0 +1,14 @@
+.spacer { flex: 1 1 auto; }
+
+.tabla { overflow-x: auto; }
+
+table { width: 100%; }
+
+.loading, .sin-datos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 24px;
+}

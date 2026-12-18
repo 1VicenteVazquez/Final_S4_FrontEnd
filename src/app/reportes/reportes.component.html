@@ -1,0 +1,14 @@
+<mat-toolbar color="primary">Reportes de reservas</mat-toolbar>
+
+<mat-tab-group>
+  <mat-tab label="Histórico">
+    <ng-template matTabContent>
+      <app-reporte-list tipo="historico"></app-reporte-list>
+    </ng-template>
+  </mat-tab>
+  <mat-tab label="Por estado">
+    <ng-template matTabContent>
+      <app-reporte-list tipo="por-estado"></app-reporte-list>
+    </ng-template>
+  </mat-tab>
+</mat-tab-group>

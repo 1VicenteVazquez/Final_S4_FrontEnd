@@ -1,0 +1,72 @@
+<mat-toolbar color="primary">
+  <span>Huéspedes</span>
+  <span class="spacer"></span>
+  <button mat-raised-button color="accent" (click)="abrirFormulario()">
+    <mat-icon>person_add</mat-icon> Nuevo huésped
+  </button>
+</mat-toolbar>
+
+<div class="loading" *ngIf="cargando">
+  <mat-spinner diameter="40" aria-label="Cargando huéspedes"></mat-spinner>
+</div>
+
+<div class="sin-datos" *ngIf="errorCarga">
+  <span>No se pudo cargar el listado de huéspedes.</span>
+  <button mat-button color="primary" (click)="buscar()">Reintentar</button>
+</div>
+
+<ng-container *ngIf="!cargando && !errorCarga">
+  <div class="tabla mat-elevation-z2" *ngIf="huespedes.length">
+    <table mat-table [dataSource]="huespedes" aria-label="Huéspedes registrados">
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef>Nombre completo</th>
+        <td mat-cell *matCellDef="let h">
+          {{ h.nombre }} {{ h.apellidoPaterno }} {{ h.apellidoMaterno }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Correo electrónico</th>
+        <td mat-cell *matCellDef="let h">{{ h.email }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="telefono">
+        <th mat-header-cell *matHeaderCellDef>Teléfono</th>
+        <td mat-cell *matCellDef="let h">{{ h.telefono }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="documento">
+        <th mat-header-cell *matHeaderCellDef>Documento</th>
+        <td mat-cell *matCellDef="let h">{{ h.tipoDocumento }} · {{ h.numeroDocumento }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="nacionalidad">
+        <th mat-header-cell *matHeaderCellDef>Nacionalidad</th>
+        <td mat-cell *matCellDef="let h">{{ h.nacionalidad }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let h">
+          <button mat-icon-button color="primary" matTooltip="Editar"
+                  [attr.aria-label]="'Editar a ' + h.nombre + ' ' + h.apellidoPaterno"
+                  (click)="abrirFormulario(h)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button *ngIf="esAdmin" mat-icon-button color="warn" matTooltip="Eliminar"
+                  [attr.aria-label]="'Eliminar a ' + h.nombre + ' ' + h.apellidoPaterno"
+                  (click)="eliminar(h)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+    </table>
+  </div>
+
+  <p class="sin-datos" *ngIf="huespedes.length === 0">
+    No se encontraron huéspedes registrados.
+  </p>
+</ng-container>
