@@ -60,7 +60,7 @@ export class UsuarioListComponent implements OnInit {
   eliminar(usuario: UsuarioResponse): void {
     if (!confirm(`¿Eliminar al usuario "${usuario.username}"?`)) return;
 
-    this.usuarioService.eliminar(usuario.username).subscribe({
+    this.usuarioService.eliminar(usuario.id).subscribe({
       next: () => {
         this.mostrarMensaje('Usuario eliminado correctamente');
         this.buscar();

@@ -1,61 +1,48 @@
-<h1 class="titulo-pagina">Panel de Control</h1>
+﻿<h1 class="titulo-pagina">Panel de Control</h1>
 <p class="subtitulo">Resumen general del sistema de reservas hoteleras</p>
 
 <div class="grid-cards">
-
-  <!-- Reservaciones -->
-  <mat-card class="card-metrica deshabilitada">
+  <mat-card class="card-metrica">
     <mat-card-content>
       <mat-icon class="icono">calendar_month</mat-icon>
       <div>
-        <p class="numero">—</p>
-        <p class="etiqueta">Reservaciones activas</p>
+        <p class="numero">{{ totalReservasActivas === null ? '—' : totalReservasActivas }}</p>
+        <p class="etiqueta">Reservaciones vigentes</p>
       </div>
     </mat-card-content>
-    <mat-card-actions>
-      <span class="pronto">Próximamente</span>
-    </mat-card-actions>
+    <mat-card-actions><a mat-button routerLink="/reservaciones">Ver reservaciones</a></mat-card-actions>
   </mat-card>
 
-  <!-- Habitaciones -->
-  <mat-card class="card-metrica deshabilitada">
+  <mat-card class="card-metrica">
     <mat-card-content>
       <mat-icon class="icono">bed</mat-icon>
       <div>
-        <p class="numero">—</p>
+        <p class="numero">{{ totalHabitacionesDisponibles === null ? '—' : totalHabitacionesDisponibles }}</p>
         <p class="etiqueta">Habitaciones disponibles</p>
       </div>
     </mat-card-content>
-    <mat-card-actions>
-      <span class="pronto">Próximamente</span>
-    </mat-card-actions>
+    <mat-card-actions><a mat-button routerLink="/habitaciones">Ver habitaciones</a></mat-card-actions>
   </mat-card>
 
-  <!-- Huéspedes -->
-  <mat-card class="card-metrica deshabilitada">
+  <mat-card class="card-metrica">
     <mat-card-content>
       <mat-icon class="icono">people</mat-icon>
       <div>
-        <p class="numero">—</p>
-        <p class="etiqueta">Huéspedes registrados</p>
+        <p class="numero">{{ totalHuespedesActivos === null ? '—' : totalHuespedesActivos }}</p>
+        <p class="etiqueta">Huéspedes activos</p>
       </div>
     </mat-card-content>
-    <mat-card-actions>
-      <span class="pronto">Próximamente</span>
-    </mat-card-actions>
+    <mat-card-actions><a mat-button routerLink="/huespedes">Ver huéspedes</a></mat-card-actions>
   </mat-card>
 
-  <!-- Usuarios (Activo) -->
   <mat-card class="card-metrica" *ngIf="isAdmin">
     <mat-card-content>
       <mat-icon class="icono" color="primary">manage_accounts</mat-icon>
       <div>
-        <p class="numero">{{ cargando ? '—' : totalUsuarios }}</p>
+        <p class="numero">{{ totalUsuarios === null ? '—' : totalUsuarios }}</p>
         <p class="etiqueta">Usuarios registrados</p>
       </div>
     </mat-card-content>
-    <mat-card-actions>
-      <a mat-button color="primary" routerLink="/usuarios">Ver usuarios</a>
-    </mat-card-actions>
+    <mat-card-actions><a mat-button color="primary" routerLink="/usuarios">Ver usuarios</a></mat-card-actions>
   </mat-card>
 </div>

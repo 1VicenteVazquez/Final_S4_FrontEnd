@@ -1,6 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+﻿import { Component, OnInit } from '@angular/core';
 import { UsuarioService } from '../usuarios/usuario.service';
 import { AuthService } from '../core/services/auth.service';
+import { HuespedService } from '../huespedes/huesped.service';
+import { HabitacionService } from '../habitaciones/habitacion.service';
+import { ReservaService } from '../reservaciones/reserva.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -9,32 +12,47 @@ import { AuthService } from '../core/services/auth.service';
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent implements OnInit {
-
-  totalUsuarios = 0;
-  cargando = true;
+  totalReservasActivas: number | null = null;
+  totalHabitacionesDisponibles: number | null = null;
+  totalHuespedesActivos: number | null = null;
+  totalUsuarios: number | null = null;
   isAdmin = false;
 
   constructor(
     private usuarioService: UsuarioService,
-    private authService: AuthService
-  ) {}
+    private authService: AuthService,
+    private huespedService: HuespedService,
+    private habitacionService: HabitacionService,
+    private reservaService: ReservaService
+  ) { }
 
   ngOnInit(): void {
     this.isAdmin = this.authService.isAdmin();
-    if(this.isAdmin) {
-      this.listarUsuarios();
-    }
+    this.cargarResumen();
+    if (this.isAdmin) this.listarUsuarios();
   }
 
-  listarUsuarios(): void {
+  private cargarResumen(): void {
+    this.reservaService.listar().subscribe({
+      next: reservas => this.totalReservasActivas = reservas.filter(r =>
+        r.estado === 'CONFIRMADA' || r.estado === 'EN_CURSO'
+      ).length
+    });
+    this.habitacionService.listar().subscribe({
+      next: habitaciones => this.totalHabitacionesDisponibles = habitaciones.filter(h =>
+        h.estadoRegistro === 'ACTIVO' && h.estado === 'DISPONIBLE'
+      ).length
+    });
+    this.huespedService.listar().subscribe({
+      next: huespedes => this.totalHuespedesActivos = huespedes.filter(h =>
+        h.estadoRegistro === 'ACTIVO'
+      ).length
+    });
+  }
+
+  private listarUsuarios(): void {
     this.usuarioService.listar().subscribe({
-      next: (data) => {
-        this.totalUsuarios = data.length;
-        this.cargando = false;
-      },
-      error: () => {
-        this.cargando = false;
-      }
+      next: usuarios => this.totalUsuarios = usuarios.length
     });
   }
 }

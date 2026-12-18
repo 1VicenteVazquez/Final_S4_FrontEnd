@@ -22,6 +22,8 @@ export interface UsuarioRequest {
 }
 
 export interface UsuarioResponse {
+  id: number;
   username: string;
   roles: Rol[];
+  estadoRegistro: string;
 }

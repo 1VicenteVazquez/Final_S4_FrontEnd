@@ -26,7 +26,7 @@ export class UsuarioFormComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: UsuarioResponse | null
   ) {
     this.form = this.fb.group({
-      username: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(20)]],
+      username: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(20)]],
       password: ['', [Validators.required, Validators.minLength(8)]],
       roles: [[], [Validators.required]]
     });
@@ -54,9 +54,10 @@ export class UsuarioFormComponent implements OnInit {
 
     this.guardando = true;
     const request: UsuarioRequest = this.form.getRawValue();
+    if (this.esEdicion && !request.password) request.password = undefined;
 
     const obs = this.esEdicion
-      ? this.usuarioService.actualizar(this.data!.username, request)
+      ? this.usuarioService.actualizar(this.data!.id, request)
       : this.usuarioService.registrar(request);
 
     obs.subscribe({
